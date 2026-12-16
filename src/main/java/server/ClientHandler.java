@@ -4,10 +4,19 @@
  */
 package server;
 
+import java.net.Socket;
+
 /**
  *
  * @author Alumne
  */
-public class ClientHandler {
-    
+public class ClientHandler implements Runnable {
+
+    public ClientHandler(Socket clientSocket) {
+
+    }
+    @Override
+    public void run() {
+
+    }
 }

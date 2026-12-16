@@ -7,17 +7,19 @@ package server;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  *
  * @author Alumne
  */
 public class    TcpServer {
-    public static void main(){
+    public static void main(String[] args) {
         int port = 5000; 
 
-        // Limitamos a 10 clientes simultaneos para proteger memoria
-        ExecutorService pool = Executors.newFixedThreadPool(10);
+        // Si hay hilo disponible lo usa sino crea otro
+        ExecutorService pool = Executors.newCachedThreadPool();
 
         // Aseguamos que el ServerSocket se cierre
         try(ServerSocket serverSocket = new ServerSocket(port)){
@@ -29,13 +31,12 @@ public class    TcpServer {
                 System.out.println("Nou client conectat des de: " + clientSocket.getInetAddress());
 
                 // Añadir logica para leer y enviar datos con el cliente
-                pool.Ca
-
-                // Cerramos la conexion
-                clientSocket.close();
+                pool.execute(new ClientHandler(clientSocket));
             }
         } catch(IOException e){
             System.err.println("Error al servidor: " + e.getMessage());
+        } finally {
+            pool.shutdown();
         }
     } 
 }
