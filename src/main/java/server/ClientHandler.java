@@ -12,9 +12,17 @@ import java.net.Socket;
  */
 public class ClientHandler implements Runnable {
 
-    public ClientHandler(Socket clientSocket) {
+    Socket socket;
+    ClientRegistry registry;
+    UdpBroadcaster broadcaster;
+    ClientInfo clientInfo = new ClientInfo();
 
+    public ClientHandler(Socket clientSocket, ClientRegistry registry, UdpBroadcaster broadcaster) {
+        this.socket = clientSocket;
+        this.registry = registry;
+        this.broadcaster = broadcaster;
     }
+
     @Override
     public void run() {
 
