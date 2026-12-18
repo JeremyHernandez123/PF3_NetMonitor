@@ -7,6 +7,7 @@ package server;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.SocketException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -15,11 +16,15 @@ import java.util.concurrent.Executors;
  * @author Alumne
  */
 public class TcpServer {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws SocketException {
         int port = 5000; 
 
         // Si hay hilo disponible lo usa sino crea otro
         ExecutorService pool = Executors.newCachedThreadPool();
+
+        ClientRegistry registry = new ClientRegistry();
+        UdpBroadcaster broadcaster = new UdpBroadcaster(registry);
+
 
         // Aseguamos que el ServerSocket se cierre
         try(ServerSocket serverSocket = new ServerSocket(port)){
@@ -31,7 +36,7 @@ public class TcpServer {
                 System.out.println("Nou client conectat des de: " + clientSocket.getInetAddress());
 
                 // Añadir logica para leer y enviar datos con el cliente
-                // pool.execute(new ClientHandler());
+                pool.execute(new ClientHandler(clientSocket, registry, broadcaster, serverSocket, pool));
             }
         } catch(IOException e){
             System.err.println("Error al servidor: " + e.getMessage());
