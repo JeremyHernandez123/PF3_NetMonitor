@@ -14,7 +14,7 @@ import java.util.concurrent.Executors;
  *
  * @author Alumne
  */
-public class    TcpServer {
+public class TcpServer {
     public static void main(String[] args) {
         int port = 5000; 
 
@@ -31,7 +31,7 @@ public class    TcpServer {
                 System.out.println("Nou client conectat des de: " + clientSocket.getInetAddress());
 
                 // Añadir logica para leer y enviar datos con el cliente
-                pool.execute(new ClientHandler(clientSocket));
+                // pool.execute(new ClientHandler());
             }
         } catch(IOException e){
             System.err.println("Error al servidor: " + e.getMessage());

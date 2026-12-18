@@ -24,7 +24,7 @@ public class UdpBroadcaster {
 
     }
 
-    public synchronized void enviarNotificacions(String mensaje){
+    public synchronized void enviarNotificacio(String mensaje){
         byte [] bytes = mensaje.getBytes(StandardCharsets.UTF_8);
         try {
             for (ClientInfo info : registry.obtenirCopiaClients()) {
@@ -39,6 +39,5 @@ public class UdpBroadcaster {
         } catch (IOException e){
             System.out.println(e.getMessage());
         }
-
     }
 }
