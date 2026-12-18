@@ -4,10 +4,19 @@
  */
 package client;
 
+import java.net.DatagramSocket;
 /**
  *
  * @author Alumne
  */
-public class UdpNotificationListener {
-    
+public class UdpNotificationListener implements Runnable {
+    DatagramSocket socket;
+    public UdpNotificationListener(DatagramSocket socket) {
+        this.socket = socket;
+    }
+
+    @Override
+    public void run() {
+
+    }
 }
